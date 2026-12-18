@@ -10,6 +10,7 @@ function AddEmployee() {
   const navigate = useNavigate()
 
   const { allEmployees, fetched } = useSelector(state => state.employeeReducer)
+  const [address, setAddress] = useState(null)
   const existingEmployee = allEmployees.find(item => item.id == id)
 
   const [firstName, setFirstName] = useState(null)
@@ -21,6 +22,7 @@ function AddEmployee() {
   const [qualification, setQualification] = useState(null)
   const [skills, setSkills] = useState(null)
   const [experience, setExperience] = useState(null)
+  
 
   useEffect(() => {
     if (id && !fetched) {
@@ -37,6 +39,7 @@ function AddEmployee() {
   const qualificationValue = qualification !== null ? qualification : (existingEmployee?.qualification || "")
   const skillsValue = skills !== null ? skills : (existingEmployee?.skills || "")
   const experienceValue = experience !== null ? experience : (existingEmployee?.experience || "")
+  const addressValue = address !== null? address: (existingEmployee?.address?.address || "")
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -52,8 +55,12 @@ function AddEmployee() {
         qualification: qualificationValue,
         skills: skillsValue,
         experience: experienceValue,
-        company: {
-          ...existingEmployee.company,
+        address: {
+          ...existingEmployee.address,
+          address: addressValue
+        },
+        company:{
+           ...existingEmployee.company,
           department: departmentValue
         }
       }
@@ -75,7 +82,8 @@ function AddEmployee() {
           department: departmentValue
         },
         address: {
-          address: "N/A",
+         
+          address: addressValue,
           city: "",
           state: "",
           country: ""
@@ -214,6 +222,18 @@ function AddEmployee() {
                       required
                     />
                   </div>
+
+                  <div className="mb-3">
+             <label className="form-label fw-semibold">Address</label>
+              <input
+            type="text"
+             className="form-control"
+            placeholder="Enter complete address"
+             value={addressValue}
+           onChange={e => setAddress(e.target.value)}
+           required
+               />
+          </div>
 
                   <div className="d-flex gap-2 mt-4">
 

@@ -57,6 +57,11 @@ function Employees() {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <h2 className="fw-bold text-primary mb-0">Candidates</h2>
 
+          
+          
+
+
+
           <Link to="/add" className="btn btn-primary text-decoration-none">
             Register Candidate
           </Link>

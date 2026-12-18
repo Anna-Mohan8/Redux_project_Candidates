@@ -77,32 +77,24 @@ function View() {
       <p>Qualification: {employee.qualification}</p>
     )}
 
-    {employee.gender && employee.gender !== "N/A" && (
-      <p>Gender: {employee.gender}</p>
-    )}
+    
   </div>
 
   <div className="col-md-6">
     <p>Job Field: {employee.company?.department || "N/A"}</p>
-
-    {employee.skills && (
-      <p>Skills: {employee.skills}</p>
-    )}
-
-    {employee.experience && (
-      <p>Experience: {employee.experience}</p>
-    )}
-
-    {employee.address?.address && employee.address.address !== "N/A" && (
-      <p>
-        Address: {[
-          employee.address.address,
-          employee.address.city,
-          employee.address.state,
-          employee.address.country
-        ].filter(item => item).join(", ")}
-      </p>
-    )}
+    <p>Qualification: {employee.qualification ||  "N/A"}</p>
+    <p>Skills: {employee.skills || "N/A"}</p>
+    <p>Experience: {employee.experience || "N/A"}</p>
+    <p>
+      Address: {
+        [
+          employee.address?.address,
+          employee.address?.city,
+          employee.address?.state,
+          employee.address?.country
+        ].filter(item => item).join(", ") || "N/A"
+      }
+    </p>
   </div>
 
 </div>
